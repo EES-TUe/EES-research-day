@@ -151,14 +151,16 @@
   ))
 
   // Title block
-  #place(dx: margin-x, dy: 5cm, block(width: 20cm)[
-    #text(size: 11pt, weight: "bold", tracking: 0.12em, fill: gold, upper[Second edition · #date-long])
+  #place(dx: margin-x, dy: 4.3cm, block(width: 23cm)[
+    #text(size: 11pt, weight: "bold", tracking: 0.12em, fill: gold, upper[Second edition])
     #v(0.2cm)
     #text(size: 50pt, weight: "bold", tracking: -0.02em)[EES Research Day #text(weight: "light")[#ed.year]]
     #v(-0.5cm)
     #text(size: 26pt, weight: "regular", style: "italic")[& Christmas gathering]
     #v(0.3cm)
-    #text(size: 12.5pt)[#ed.venue.name · #ed.venue.address]
+    #text(size: 32pt, weight: "bold", fill: gold)[#date-long]
+    #v(-0.3cm)
+    #text(size: 16pt)[#text(weight: "bold")[#ed.start_time – #ed.end_time] · #ed.venue.name, #ed.venue.address]
   ])
 
   // Waves with fairy lights across the lower part of the cover
@@ -243,7 +245,7 @@
     if k == "break" { ink } else if k == "talk" { red } else { green }
   }
   table(
-    columns: (4.2cm, 1fr), stroke: none, inset: (x: 12pt, y: 13pt),
+    columns: (4.2cm, 1fr), stroke: none, inset: (x: 12pt, y: 8.5pt),
     fill: (_, y) => if calc.odd(y) { surface } else { white },
     ..ed.programme.map(s => (
       align(right, text(size: 15pt, weight: "bold")[#s.start – #s.end]),
@@ -258,37 +260,104 @@
             s.at("note", default: none),
           ).filter(x => x != none).join(" · "))
         }
+        // Individual talks of a presentation session
+        for ps in ed.pitch_sessions.filter(ps => ps.id == s.at("ref", default: none)) {
+          set text(size: 11pt)
+          set par(justify: false)
+          grid(
+            columns: (2.7cm, 1fr), row-gutter: 6pt, inset: (top: 1pt),
+            ..ps.pitches.map(p => (
+              if "start" in p [#p.start – #p.end],
+              [#p.title · #text(weight: "bold", p.name)],
+            )).flatten(),
+          )
+        }
+        // Individual group activities
+        if "activities" in s {
+          set text(size: 11pt)
+          grid(
+            columns: (2.7cm, 1fr), row-gutter: 6pt, inset: (top: 1pt),
+            ..s.activities.map(a => (
+              [#a.start – #a.end],
+              [#a.title#if "who" in a [ · #text(weight: "bold", a.who)]],
+            )).flatten(),
+          )
+        }
       },
     )).flatten(),
   )
 }
 
 // ================= Speakers =================
-#for (i, sp) in ed.speakers.enumerate() {
+// One page per talk: consecutive speakers with the same title share a page.
+#let talks = {
+  let out = ()
+  for sp in ed.speakers {
+    if out.len() > 0 and out.last().first().title == sp.title { out.last().push(sp) } else { out.push((sp,)) }
+  }
+  out
+}
+// Programme time of a talk, found through the slot that refers to one of its speakers.
+#let talk-time(sps) = {
+  let slot = ed.programme.find(s => sps.any(sp => s.at("ref", default: "") == "speaker-" + sp.id))
+  if slot != none { text(size: 12pt, weight: "bold")[#slot.start – #slot.end] }
+}
+#let contact(p) = if "email" in p { link("mailto:" + p.email, text(size: 11pt, p.email)) }
+
+#for (i, sps) in talks.enumerate() {
   pagebreak()
   let side = if calc.even(i) { left } else { right }
-  side-tab(sp.at("role", default: "Speaker"), side: side, fill: if calc.even(i) { red } else { green })
-  pad(left: if side == left { 1cm } else { 0cm }, right: if side == right { 1cm } else { 0cm }, top: 1.6cm)[
-    #grid(
-      columns: (1fr, auto), column-gutter: 1cm,
-      [
-        #text(size: 20pt, weight: "bold", upper(sp.name)) #h(0.5em)
-        #text(size: 11pt, weight: "bold", fill: ink, upper(sp.affiliation))
-        #v(0.1cm)
-        #text(size: 18pt, weight: "bold", fill: red)[“#sp.title”]
-        #if "logo" in sp { v(0.25cm); box(width: 5.5cm, height: 0.8cm, image(sp.logo, width: 100%, height: 100%, fit: "contain")) }
-      ],
-      if "photo" in sp { avatar(sp.photo) },
-    )
-    #v(0.5cm)
-    #set text(size: 12pt)
-    #let has-bio = "bio" in sp
-    #grid(
-      columns: if has-bio { (1fr, 1fr) } else { (1fr,) }, column-gutter: 1cm,
-      [#section-label[Abstract] #v(0.1cm) #md(sp.abstract)],
-      ..if has-bio { ([#section-label[Bio] #v(0.1cm) #md(sp.bio)],) },
-    )
-  ]
+  // A shared talk is labelled with the role of the joining speaker
+  side-tab(sps.last().at("role", default: "Speaker"), side: side, fill: if calc.even(i) { red } else { green })
+  pad(left: if side == left { 1cm } else { 0cm }, right: if side == right { 1cm } else { 0cm }, top: 1.6cm, {
+    set par(justify: false)
+    if sps.len() > 1 {
+      talk-time(sps)
+      v(0.1cm)
+      text(size: 22pt, weight: "bold", fill: red)[“#sps.first().title”]
+      v(0.6cm)
+      set text(size: 12pt)
+      grid(
+        columns: (1fr,) * sps.len(), column-gutter: 1.4cm,
+        ..sps.map(sp => [
+          #if "photo" in sp { avatar(sp.photo) }
+          #v(0.1cm)
+          #text(size: 18pt, weight: "bold", upper(sp.name)) \
+          #text(size: 11pt, weight: "bold")[#upper(sp.affiliation)#if sp.role != sps.last().role [ · #sp.role]]
+          #contact(sp)
+          #v(0.3cm)
+          #section-label[Abstract]
+          #set par(justify: true)
+          #md(sp.abstract)
+          #if "bio" in sp [#v(0.2cm) #section-label[Bio] #md(sp.bio)]
+        ]),
+      )
+    } else {
+      let sp = sps.first()
+      grid(
+        columns: (1fr, auto), column-gutter: 1cm,
+        [
+          #text(size: 20pt, weight: "bold", upper(sp.name)) #h(0.5em)
+          #text(size: 11pt, weight: "bold", upper(sp.affiliation))
+          #v(0.1cm)
+          #text(size: 18pt, weight: "bold", fill: red)[“#sp.title”]
+
+          #talk-time(sps) #h(0.6em) #contact(sp)
+          #if "logo" in sp { v(0.15cm); box(width: 5.5cm, height: 0.8cm, image(sp.logo, width: 100%, height: 100%, fit: "contain")) }
+        ],
+        if "photo" in sp { avatar(sp.photo) },
+      )
+      v(0.5cm)
+      set text(size: 12pt)
+      set par(justify: true)
+      let has-bio = "bio" in sp
+      grid(
+        columns: if has-bio { (1fr, 1fr) } else { (1fr,) }, column-gutter: 1cm,
+        [#section-label[Abstract] #v(0.1cm) #md(sp.abstract)],
+        ..if has-bio { ([#section-label[Bio] #v(0.1cm) #md(sp.bio)],) },
+      )
+    }
+  })
 }
 
 // ================= EES researcher presentations =================
@@ -306,12 +375,15 @@
     let slots = ps.at("slots", default: pitches.len())
     block(stroke: (left: 1pt + green), inset: (left: 14pt))[
       #for p in pitches {
-        block(below: 0.7cm, width: 100%)[
+        let icon-w = if "icon" in p { 1.6cm } else { 0cm }
+        block(below: 0.7cm, width: 100%, inset: (left: icon-w))[
+          #if "icon" in p { place(dx: -icon-w, image(p.icon, width: 1.15cm)) }
           #text(size: 12pt, weight: "bold", fill: green, p.title)
           #line(length: 100%, stroke: 0.8pt + green)
           #v(-0.45em)
           #text(weight: "bold", p.name)
           #if "position" in p [ #text(fill: ink)[· #plain(p.position)]]
+          #if "direction" in p [ \ #text(size: 10.5pt, weight: "bold", fill: red)[#if "start" in p [#p.start – #p.end · ]#p.direction]]
           #if "keywords" in p [ \ #text(size: 9pt, fill: ink)[Keywords: #p.keywords.join("; ")]]
         ]
       }
@@ -325,6 +397,48 @@
   }
 ]
 
+// One page per presenter
+#for ps in ed.pitch_sessions {
+  for (i, p) in ps.at("pitches", default: ()).enumerate() {
+    pagebreak()
+    let side = if calc.even(i) { right } else { left }
+    side-tab([EES presentations], side: side, fill: if calc.even(i) { red } else { green })
+    pad(left: if side == left { 1cm } else { 0cm }, right: if side == right { 1cm } else { 0cm }, top: 1.6cm, {
+      set par(justify: false)
+      grid(
+        columns: (1fr, auto), column-gutter: 1cm,
+        [
+          #text(size: 20pt, weight: "bold", upper(p.name))
+          #if "position" in p [ \ #text(size: 12pt, weight: "bold", plain(p.position))]
+          #v(0.1cm)
+          #text(size: 17pt, weight: "bold", fill: red)[“#p.title”]
+          #v(0.1cm)
+          #grid(
+            columns: (auto, 1fr), column-gutter: 0.4cm, align: horizon,
+            if "icon" in p { image(p.icon, width: 1.15cm) },
+            [
+              #text(weight: "bold")[#if "start" in p [#p.start – #p.end · ]#p.at("direction", default: "")] \
+              #contact(p)
+            ],
+          )
+        ],
+        if "photo" in p { avatar(p.photo) },
+      )
+      v(0.4cm)
+      set text(size: 12pt)
+      if "area" in p [*Research area:* #p.area \ ]
+      if "keywords" in p [*Keywords:* #p.keywords.join("; ")]
+      v(0.3cm)
+      set par(justify: true)
+      grid(
+        columns: (1fr, 1fr), column-gutter: 1cm,
+        if "abstract" in p [#section-label[Abstract] #v(0.1cm) #md(p.abstract)],
+        if "bio" in p [#section-label[Bio] #v(0.1cm) #md(p.bio)],
+      )
+    })
+  }
+}
+
 // ================= Group activities & closing =================
 #pagebreak()
 #band(seed: 37)[Group activities]
@@ -337,6 +451,23 @@
 
       #if "note" in s [#s.note \ ]
       #if "who" in s [Organised by #s.who]
+
+      #v(0.3cm)
+      #grid(
+        columns: (2.8cm, 2.6cm, 1fr), column-gutter: 0.4cm, row-gutter: 0.35cm, align: horizon,
+        ..s.at("activities", default: ()).map(a => (
+          text(weight: "bold")[#a.start – #a.end],
+          rect(width: 100%, height: 1.5cm, inset: 4pt, stroke: 0.6pt + ink, fill: white,
+            align(center + horizon, image(a.icon, width: 100%, height: 100%, fit: "contain"))),
+          [#text(weight: "bold", a.title)#if "who" in a [ \ #a.who]],
+        )).flatten(),
+      )
+    ]
+    #for s in ed.programme.filter(s => s.at("kind", default: "") == "closing") [
+      #v(0.4cm)
+      #text(size: 13pt, weight: "bold", fill: green)[#s.start – #s.end · #s.title]
+
+      #if "who" in s [#s.who]
     ]
   ],
   block(width: 100%, height: 9cm, clip: true, fill: gradient.linear(red, red-dark, green, angle: 30deg))[

@@ -239,6 +239,15 @@ address { font-style: normal; margin-bottom: 1em; }
 .slot-break { background: var(--surface); color: var(--muted); }
 .slot-break .slot-title { font-weight: 500; }
 .slot-social .slot-time { color: var(--ink); }
+.slot-talks { list-style: none; margin: 0.6rem 0 0; padding: 0; }
+.slot-talks li { display: flex; flex-wrap: wrap; gap: 0.1rem 1rem; padding: 0.45rem 0; border-top: 1px solid var(--line); }
+.slot-talk-time { font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--red); font-size: 0.95rem; }
+@media (prefers-color-scheme: dark) { .slot-talk-time { color: var(--link); } }
+.slot-talk-body { display: flex; flex-direction: column; flex: 1 1 16rem; }
+.slot-talk-body a { color: inherit; text-decoration-color: color-mix(in srgb, var(--red) 60%, transparent); }
+.slot-talks .slot-activity { align-items: center; }
+.slot-activity img { flex: none; width: 88px; height: 52px; padding: 0.3rem; object-fit: contain; background: #fff; border: 1px solid var(--line); }
+.slot-activity .slot-talk-body { flex-basis: 8rem; }
 @media (max-width: 559px) {
   .slot { grid-template-columns: 1fr; padding-inline: 0.5rem; }
   .slot-time { font-size: 0.9rem; }
@@ -278,6 +287,8 @@ address { font-style: normal; margin-bottom: 1em; }
 .sessions { display: grid; gap: 2rem; margin-top: 1.5rem; }
 @media (min-width: 900px) { .sessions:has(.session + .session) { grid-template-columns: 1fr 1.6fr; } }
 .session-time { font-weight: 500; color: var(--muted); font-size: 0.95rem; margin-left: 0.25rem; }
+.pitch-direction { display: flex; align-items: center; gap: 0.75rem; margin: 0 0 0.75rem; font-weight: 600; }
+.pitch-direction img { flex: none; padding: 0.35rem; background: #fff; border: 1px solid var(--line); }
 .pitch-area { font-size: 0.95rem; margin: 0 0 0.6rem; }
 .keywords { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 0.85rem; padding: 0; }
 .keywords li { background: var(--badge-bg); color: var(--badge-ink); border-radius: 999px; padding: 0.15rem 0.65rem; font-size: 0.8rem; font-weight: 600; }

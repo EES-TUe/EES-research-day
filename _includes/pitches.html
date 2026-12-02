@@ -14,7 +14,7 @@
         {%- if ps.note %}<p>{{ ps.note }}</p>{% endif %}
         <div class="speaker-grid">
           {%- for p in ps.pitches %}
-          <article class="speaker pitch">
+          <article class="speaker pitch" id="{{ ps.id }}-{{ forloop.index }}">
             <div class="speaker-head">
               {%- if p.photo %}
               <img class="avatar" src="{{ p.photo | relative_url }}" alt="Portrait of {{ p.name }}" width="88" height="88" loading="lazy">
@@ -23,7 +23,7 @@
               <span class="avatar avatar-initials" aria-hidden="true">{{ parts.first | slice: 0 }}{{ parts.last | slice: 0 }}</span>
               {%- endif %}
               <div>
-                <p class="speaker-role">Presentation {{ forloop.index }}</p>
+                <p class="speaker-role">Presentation {{ forloop.index }}{% if p.start %} · {{ p.start }}–{{ p.end }}{% endif %}</p>
                 <h3>{% if p.url %}<a href="{{ p.url }}">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}</h3>
                 {%- if p.position %}<p class="speaker-aff">{{ p.position | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>{% endif %}
                 {%- if p.email %}
@@ -31,6 +31,9 @@
                 {%- endif %}
               </div>
             </div>
+            {%- if p.icon %}
+            <p class="pitch-direction"><img src="{{ p.icon | relative_url }}" alt="" width="44" height="44" loading="lazy"><span>{{ p.direction }}</span></p>
+            {%- endif %}
             <p class="talk-title">{{ p.title }}</p>
             {%- if p.area %}<p class="pitch-area"><strong>Research area:</strong> {{ p.area }}</p>{% endif %}
             {%- if p.keywords %}

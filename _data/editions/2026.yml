@@ -7,7 +7,7 @@ status: upcoming # upcoming | past — "past" turns the page into an archive and
 
 welcome: Welcome to the second Electrical Energy Systems (EES) Research Day! # large lead text in the About section
 intro: |
-  After a successful first edition in 2025, we are glad to bring the group together again for a day of research talks, guest speakers, alumni stories and group activities. It is a chance to see what our colleagues are working on, reconnect with former EES members and share a lunch together in a festive atmosphere.
+  After a successful first edition in 2025, we are glad to bring the group together again for a day of research talks, guest speakers and group activities. It is a chance to see what our colleagues are working on, reconnect with former EES members and share a lunch together in a festive atmosphere.
 
 # Registration happens via an Excel sheet in the EES employees team in Microsoft Teams — there is no external form.
 registration:
@@ -74,10 +74,45 @@ programme:
   - { start: "15:30", end: "15:50", title: Break, kind: break }
   - {
       start: "15:50",
-      end: "17:00",
+      end: "16:55",
       title: Group activities,
       who: Anna Shuvarina,
       kind: social,
+      activities:
+        [
+          {
+            start: "15:50",
+            end: "16:00",
+            title: Twin-GOPACS,
+            who: Gijs Verhoeven,
+            icon: /assets/img/icons/gopacs.png,
+          },
+          {
+            start: "16:00",
+            end: "16:20",
+            title: Quiz,
+            icon: /assets/img/icons/quiz.svg,
+          },
+          {
+            start: "16:20",
+            end: "16:40",
+            title: Crocodile,
+            icon: /assets/img/icons/mannequin.svg,
+          },
+          {
+            start: "16:40",
+            end: "16:55",
+            title: Book and wishes,
+            icon: /assets/img/icons/yearbook.svg,
+          },
+        ],
+    }
+  - {
+      start: "16:55",
+      end: "17:00",
+      title: Closing,
+      who: Lingkang Jin,
+      kind: closing,
     }
 
 speakers_heading: Speakers
@@ -155,6 +190,9 @@ organisers:
       - name: Anna Shuvarina
         url: https://research.tue.nl/p/en/persons/anna-shuvarina
         title:  Group activities planner
+      - name: Gijs Verhoeven
+        url: https://research.tue.nl/en/persons/gijs-verhoeven
+        title: Twin-GOPACS demo
 
 pitches_heading: EES researcher presentations
 pitch_sessions:
@@ -165,8 +203,12 @@ pitch_sessions:
     slots: 5 # shows "More presenters to be announced" until this many pitches are listed
     pitches:
       - name: Shimiao Chen
+        start: "14:00"
+        end: "14:18"
+        direction: Power electronics
+        icon: /assets/img/icons/power-electronics.svg
         affiliation: TU/e EES
-        position: "Postdoctoral Researcher, working with [Dr. Dongsheng Yang](https://www.tue.nl/en/research/researchers/dongsheng-yang) and [Dr. Yin Sun](https://www.tue.nl/en/research/researchers/yin-sun)" # supports Markdown links
+        position: "Postdoctoral Researcher, TU/e EES" # supports Markdown links
         area: Grid-forming converters, large-signal stability and fault ride-through, and hardware-in-the-loop validation
         photo: /assets/img/speakers/Shimiao.png
         email: s.chen5@tue.nl
@@ -181,9 +223,13 @@ pitch_sessions:
         bio: |
           My current research focuses on the fault ride-through (FRT) capability and large-signal stability analysis of offshore grid-forming (GFM) wind-hydrogen co-located systems. By combining theoretical modeling with Hardware-in-the-Loop (CHIL) testing, I aim to optimize control strategies for power electronic interfaces and enhance the grid resilience of large-scale renewable energy systems.
       - name: Xin Li
+        start: "14:18"
+        end: "14:36"
+        direction: Power systems
+        icon: /assets/img/icons/power-systems.svg
         affiliation: TU/e EES
-        position: PhD researcher
-        area: Flexibility and congestion management
+        position: PhD Researcher, TU/e EES
+        area: Flexibility and congestion management, Power system flexibility
         photo: /assets/img/speakers/xin.png
         url: https://research.tue.nl/p/en/persons/xin-li
         title: "Unlocking Thermal Flexibility: Assessing without Full Measurements"
@@ -194,4 +240,64 @@ pitch_sessions:
         abstract: |
           I will present our ongoing work on SyCoTherm, which can synthesize residential communities with model-ready parameters from real-world measurements. The work has demonstrated good accuracy in a real-world pilot community and achieved comparable performance to existing tools, while requiring significantly less setup effort.
         bio: |
-          Xin Li is a PhD researcher in the Electrical Energy Systems group at Eindhoven University of Technology (TU/e). Previously, he worked as a research engineer and energy market consultant. His research focuses on power system flexibility and congestion management, and he has published several journal and conference papers in this field.
+          Xin Li is a PhD researcher in the EES group at TU/e. Previously, he worked as a research engineer and energy market consultant. His research focuses on power system flexibility and congestion management, and he has published several journal and conference papers in this field.
+      - name: Guus Pemen
+        start: "14:36"
+        end: "14:54"
+        direction: High voltage power conversion
+        icon: /assets/img/icons/high-voltage.svg
+        affiliation: TU/e EES
+        position: Full Professor and Chair, TU/e EES
+        area: Pulsed power technology (High-Voltage Lab)
+        photo: /assets/img/speakers/Guus.jpg
+        url: https://www.tue.nl/en/research/researchers/guus-pemen
+        title: "Solid-state pulsed power developments in EES"
+        keywords:
+          - Solid-state pulsed power
+          - Nanosecond pulses
+          - Transient plasmas
+          - High-voltage engineering
+        abstract: |
+          This talk presents the latest developments in solid-state pulsed power technology in the EES group. Repetitive, nanosecond high-voltage pulses make it possible to generate transient plasmas efficiently and with close control over the plasma power, for applications such as air and water purification, medicine, plasma-activated water and energy.
+        bio: |
+          Guus Pemen is Full Professor and Chair of the EES group at TU/e. His research on pulsed power technology focuses on advanced, repetitive, nanosecond pulsed power methods for the generation, characterization and utilization of atmospheric-pressure transient plasmas, with applications in air and water purification, medicine, plasma-activated water and energy.
+      - name: Jeroen B.M. van Waes
+        start: "14:54"
+        end: "15:12"
+        direction: Power quality
+        icon: /assets/img/icons/power-quality.svg
+        affiliation: TU/e EES and TenneT
+        position: Full Professor, TU/e EES, and Network Strategist, TenneT
+        area: Power quality
+        photo: /assets/img/speakers/Jeroen.png
+        url: https://research.tue.nl/en/persons/jeroen-bm-van-waes
+        title: "Power quality at the TenneT TSO level"
+        keywords:
+          - Power quality
+          - Voltage quality
+          - Transmission grids
+          - Energy transition
+        abstract: |
+          The energy transition is bringing major changes to the electricity network: more generation from renewable sources and a wider use of electricity as an energy carrier. Besides transmission capacity, the quality of the supply voltage matters, as inadequate quality can lead to malfunctioning or faster ageing of equipment, tripping of installations and loss of production. This talk looks at power quality from the perspective of TenneT as transmission system operator.
+        bio: |
+          Jeroen van Waes is Full Professor in the EES group at TU/e and Network Strategist at TenneT. He received his MSc (1996) and PhD (2003) in Electrical Engineering from TU/e and worked as a consultant at Movares before joining TenneT in 2017, where he focuses on power quality. He chaired the CIGRE national study committee C4 on power system technical performance from 2012 to 2020 and chairs the Dutch standardization committee NEC 8.
+      - name: Ramiro Serra
+        start: "15:12"
+        end: "15:30"
+        direction: Electromagnetic compatibility
+        icon: /assets/img/icons/emc.svg
+        affiliation: TU/e EES
+        position: Associate Professor, TU/e EES
+        area: Electromagnetic compatibility
+        photo: /assets/img/speakers/Ramiro.png
+        url: https://research.tue.nl/en/persons/ramiro-serra
+        title: "Estimating correlations in measurements with concurrent random processes"
+        keywords:
+          - Electromagnetic compatibility
+          - Reverberation chamber measurements
+          - Correlation estimation
+          - Data acquisition
+        abstract: |
+          How can correlations in measurements be estimated correctly when many random processes act concurrently, each with its own internal correlation structure? This talk introduces a very robust technique to do so. It is presented with a broader audience in mind, and is of particular interest to anyone involved in measurements in general.
+        bio: |
+          Ramiro Serra is Associate Professor in the EES group at TU/e. His research covers electromagnetic compatibility (EMC), statistical electromagnetics, and wireless coexistence and interference studies, with extensive expertise in mode-stirred reverberation chambers. He received his MSc from the Instituto Tecnológico de Buenos Aires (2000) and his PhD from Politecnico di Torino (2009), and is a member of the International Steering Committee of EMC Europe.

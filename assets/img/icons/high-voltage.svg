@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="63.761" height="63.761" viewBox="0 0 63.761 63.761">
+<defs>
+<clipPath id="clip-0">
+<path clip-rule="nonzero" d="M 27 1 L 63.523438 1 L 63.523438 63 L 27 63 Z M 27 1 "/>
+</clipPath>
+</defs>
+<path fill="none" stroke-width="2.98883" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(78.431702%, 9.803772%, 9.803772%)" stroke-opacity="1" stroke-miterlimit="10" d="M 8.96708 10.958346 L 8.96708 52.802107 L 48.819027 52.802107 L 48.819027 10.958346 Z M 8.96708 10.958346 " transform="matrix(0.996266, 0, 0, -0.996266, 0, 63.522893)"/>
+<path fill="none" stroke-width="2.98883" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(78.431702%, 9.803772%, 9.803772%)" stroke-opacity="1" stroke-miterlimit="10" d="M 1.991813 31.880226 L 8.96708 31.880226 " transform="matrix(0.996266, 0, 0, -0.996266, 0, 63.522893)"/>
+<path fill="none" stroke-width="2.98883" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(78.431702%, 9.803772%, 9.803772%)" stroke-opacity="1" stroke-miterlimit="10" d="M 48.819027 31.880226 L 55.29242 31.880226 " transform="matrix(0.996266, 0, 0, -0.996266, 0, 63.522893)"/>
+<path fill-rule="nonzero" fill="rgb(78.431702%, 9.803772%, 9.803772%)" fill-opacity="1" d="M 60.3125 31.761719 L 55.582031 29.15625 L 55.582031 34.363281 Z M 60.3125 31.761719 "/>
+<g clip-path="url(#clip-0)">
+<path fill="none" stroke-width="1.99255" stroke-linecap="round" stroke-linejoin="miter" stroke="rgb(78.431702%, 9.803772%, 9.803772%)" stroke-opacity="1" stroke-miterlimit="10" d="M 5.743344 -0.000633514 L 0.995143 2.614602 L 0.995143 -2.611948 Z M 5.743344 -0.000633514 " transform="matrix(0.996266, 0, 0, -0.996266, 54.590604, 31.761088)"/>
+</g>
+<path fill-rule="nonzero" fill="rgb(78.431702%, 9.803772%, 9.803772%)" fill-opacity="1" d="M 32.753906 14.886719 L 15.882812 34.738281 L 26.800781 34.738281 L 22.828125 48.632812 L 41.6875 27.789062 L 30.769531 27.789062 Z M 32.753906 14.886719 "/>
+</svg>

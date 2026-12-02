@@ -14,6 +14,28 @@
           </span>
           {%- if s.note %}<span class="slot-note">{{ s.note }}</span>{% endif %}
           {%- if s.who %}<span class="slot-who">{{ s.who }}{% if s.affiliation %}<span class="slot-aff"> · {{ s.affiliation }}</span>{% endif %}</span>{% endif %}
+          {%- assign ps = ed.pitch_sessions | where: 'id', s.ref | first %}
+          {%- if s.ref and ps.pitches.size > 0 %}
+          <ol class="slot-talks">
+            {%- for p in ps.pitches %}
+            <li>
+              {%- if p.start %}<span class="slot-talk-time"><time>{{ p.start }}</time>–<time>{{ p.end }}</time></span>{% endif %}
+              <span class="slot-talk-body"><a href="#{{ ps.id }}-{{ forloop.index }}">{{ p.title }}</a><span class="slot-who">{{ p.name }}</span></span>
+            </li>
+            {%- endfor %}
+          </ol>
+          {%- endif %}
+          {%- if s.activities %}
+          <ol class="slot-talks">
+            {%- for a in s.activities %}
+            <li class="slot-activity">
+              <span class="slot-talk-time"><time>{{ a.start }}</time>–<time>{{ a.end }}</time></span>
+              {%- if a.icon %}<img src="{{ a.icon | relative_url }}" alt="" loading="lazy">{% endif %}
+              <span class="slot-talk-body"><span>{{ a.title }}</span>{% if a.who %}<span class="slot-who">{{ a.who }}</span>{% endif %}</span>
+            </li>
+            {%- endfor %}
+          </ol>
+          {%- endif %}
         </div>
       </li>
       {%- endfor %}

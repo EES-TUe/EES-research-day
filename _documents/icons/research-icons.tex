@@ -1,0 +1,104 @@
+% EES Research Day: one icon per research direction and per group activity, one page each.
+% Schematic symbols in the style of IEEE 315 / IEC 60617, on a common 64 x 64 grid.
+% Build (from this folder):
+%   pdflatex research-icons.tex
+%   pdftocairo -svg -f N -l N research-icons.pdf ../../assets/img/icons/NAME.svg
+% Pages: 1 power-electronics, 2 power-systems, 3 high-voltage, 4 power-quality, 5 emc,
+%        6 quiz, 7 mannequin, 8 yearbook
+\documentclass[tikz,border=0pt]{standalone}
+\usetikzlibrary{arrows.meta}
+\definecolor{eesred}{HTML}{C81919}
+\tikzset{
+  icon/.style={x=1pt, y=1pt, draw=eesred, line width=3pt, line cap=round, line join=round},
+  tip/.style={-{Triangle[length=8pt, width=8pt, fill=eesred]}},
+}
+\newcommand{\frameicon}{\useasboundingbox (0,0) rectangle (64,64);}
+
+\begin{document}
+% 1. Power electronics: IGBT
+\begin{tikzpicture}[icon]
+  \frameicon
+  \draw (6,32) -- (20,32);             % gate lead
+  \draw (20,18) -- (20,46);            % gate
+  \draw (28,14) -- (28,50);            % channel
+  \draw (28,40) -- (48,51) -- (48,60); % collector
+  \draw (28,24) -- (48,13) -- (48,4);  % emitter
+  \draw[tip] (28,24) -- (44,15.2);
+\end{tikzpicture}
+% 2. Power systems: generator, busbar and two loads
+\begin{tikzpicture}[icon]
+  \frameicon
+  \draw (32,48) circle (12);
+  \draw (25,48) sin (28.5,52) cos (32,48) sin (35.5,44) cos (39,48);
+  \draw (32,36) -- (32,27);
+  \draw[line width=5pt, line cap=butt] (6,26) -- (58,26);
+  \draw[tip] (17,26) -- (17,5);
+  \draw[tip] (47,26) -- (47,5);
+\end{tikzpicture}
+% 3. High voltage power conversion: converter block with high-voltage flash, input lead and output arrow
+\begin{tikzpicture}[icon]
+  \frameicon
+  \draw (9,11) rectangle (49,53);
+  \draw (2,32) -- (9,32);
+  \draw[tip] (49,32) -- (63,32);
+  \fill[eesred] (33,49) -- (16,29) -- (27,29) -- (23,15) -- (42,36) -- (31,36) -- cycle;
+\end{tikzpicture}
+% 4. Power quality: distorted waveform over the ideal sine
+\begin{tikzpicture}[icon]
+  \frameicon
+  \draw[line width=2pt] (4,32) -- (60,32);
+  \draw[line width=1.6pt, opacity=0.45, domain=0:360, samples=80]
+    plot ({4+\x/360*56}, {32+22*sin(\x)});
+  \draw[domain=0:360, samples=200]
+    plot ({4+\x/360*56}, {32+20*sin(\x)+6*sin(5*\x)});
+\end{tikzpicture}
+% 5. Electromagnetic compatibility: antenna, radiated field and shield
+\begin{tikzpicture}[icon]
+  \frameicon
+  \draw (17,6) -- (17,54);             % antenna mast
+  \draw (6,54) -- (17,39) -- (28,54) -- cycle;
+  \draw (27,16) arc (-45:45:11);       % radiated field
+  \draw (34,9) arc (-45:45:21);
+  \draw[dash pattern=on 7pt off 6pt] (56,5) -- (56,59); % shield
+\end{tikzpicture}
+% 6. Quiz: three question marks
+\begin{tikzpicture}[icon]
+  \frameicon
+  \newcommand{\qmark}[4]{% x, y, scale, rotation
+    \begin{scope}[shift={(#1,#2)}, rotate=#4, scale=#3]
+      \draw (-9,10) arc (180:-60:9) .. controls (0,-1) and (0,-3) .. (0,-7);
+      \fill[eesred] (0,-16) circle (2.4);
+    \end{scope}}
+  \qmark{32}{37}{1.3}{0}
+  \qmark{11}{27}{0.72}{14}
+  \qmark{53}{27}{0.72}{-14}
+\end{tikzpicture}
+% 7. Crocodile: jointed mannequin striking a pose
+\begin{tikzpicture}[icon]
+  \frameicon
+  \draw (32,55) ellipse (5 and 6.5);
+  \draw (25,44) -- (39,44) -- (35,28) -- (29,28) -- cycle;
+  \draw (25,44) -- (13,39) -- (10,54);   % raised arm
+  \draw (39,44) -- (51,38) -- (56,27);   % lowered arm
+  \draw (30,28) -- (21,17) -- (25,4) -- (18,4);
+  \draw (34,28) -- (46,19) -- (52,6) -- (59,9);
+  \foreach \p in {(25,44),(39,44),(13,39),(51,38),(21,17),(46,19)}
+    \filldraw[fill=white, line width=2pt] \p circle (2.8);
+\end{tikzpicture}
+% 8. Book and wishes: open yearbook with photos
+\begin{tikzpicture}[icon]
+  \frameicon
+  \draw (32,50) .. controls (24,56) and (12,56) .. (4,53) -- (4,11) .. controls (12,14) and (24,14) .. (32,8)
+    .. controls (40,14) and (52,14) .. (60,11) -- (60,53) .. controls (52,56) and (40,56) .. (32,50) -- (32,8);
+  \begin{scope}[line width=2pt]
+    \draw (10,30) rectangle (26,47);     % portrait
+    \draw (18,41) circle (2.6);
+    \draw (12.5,31) .. controls (13,38) and (23,38) .. (23.5,31);
+    \draw (11,22) -- (25,22);
+    \draw (38,30) rectangle (54,47);     % landscape
+    \draw (39,32) -- (44,39) -- (47,35) -- (49,37) -- (53,32);
+    \fill[eesred] (49.5,42.5) circle (1.8);
+    \draw (39,22) -- (53,22);
+  \end{scope}
+\end{tikzpicture}
+\end{document}

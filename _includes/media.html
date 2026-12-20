@@ -1,0 +1,13 @@
+{%- if ed.media %}
+<section id="media" class="section">
+  <div class="wrap">
+    <h2>Media</h2>
+    {%- if ed.media.photo %}
+    <img class="media-photo" src="{{ ed.media.photo | relative_url }}" alt="{{ ed.media.alt | default: 'Photo of the EES Research Day' }}" width="2000" height="941" loading="lazy">
+    {%- endif %}
+    {%- if ed.media.share_url %}
+    <p class="media-more">If you are interested in other figures, check the <a href="{{ ed.media.share_url }}">sharefolder</a>.</p>
+    {%- endif %}
+  </div>
+</section>
+{%- endif %}

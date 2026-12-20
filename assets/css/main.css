@@ -344,6 +344,10 @@ address { font-style: normal; margin-bottom: 1em; }
 .callout p:last-child { margin-bottom: 0; }
 .callout-strong { border-left-color: var(--red); }
 
+/* ---------- Media ---------- */
+.media-photo { display: block; width: 100%; height: auto; border-radius: var(--radius); }
+.media-more { margin: 1.25rem 0 0; }
+
 /* ---------- Footer ---------- */
 .site-footer { border-top: 1px solid var(--line); padding-block: 2rem; color: var(--muted); font-size: 0.9rem; }
 .footer-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }

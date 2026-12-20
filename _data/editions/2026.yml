@@ -28,6 +28,11 @@ venue:
   map_url: https://www.google.com/maps/search/?api=1&query=Aristo+Meeting+Center+Vestdijk+30+Eindhoven
   photo: /assets/img/aristo.jpg
 
+media:
+  photo: /assets/img/media-2026.jpg # web-sized copy of DSC09825.jpg
+  alt: Group photo of the EES Research Day 2026 participants
+  share_url: "https://tuenl-my.sharepoint.com/:f:/r/personal/l_jin_tue_nl/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fl%5Fjin%5Ftue%5Fnl%2FDocuments%2F12%5FPrivate%2FPhotos%2FEES%5Fresearch%5Fday%5F2026&share=cgoAGABBnKEqSpmG4xWiv%5FtIEgUDzoYG%2DdocRmFIU7k%5FQMbWoQ" # share folder with the other figures
+
 programme:
   - {
       start: "10:00",
